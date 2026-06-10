@@ -25,6 +25,7 @@ export function useSiteSeo(options?: {
   const description = options?.description ?? site.description
   const path = options?.path ?? route.path
   const canonical = site.url(path)
+  const ogImage = site.url(site.ogImage)
 
   useSeoMeta({
     title,
@@ -34,9 +35,11 @@ export function useSiteSeo(options?: {
     ogType: 'website',
     ogUrl: canonical,
     ogSiteName: site.name,
+    ogImage,
     twitterCard: 'summary_large_image',
     twitterTitle: title,
     twitterDescription: description,
+    twitterImage: ogImage,
     twitterSite: site.twitter,
   })
 
@@ -58,6 +61,7 @@ export function useSiteSeo(options?: {
           'name': site.name,
           'description': site.description,
           'url': site.origin,
+          'image': ogImage,
           'applicationCategory': 'DeveloperApplication',
           'operatingSystem': 'Any',
           'offers': {
