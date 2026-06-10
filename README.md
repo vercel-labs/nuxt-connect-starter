@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/banner.png" width="100%" alt="Nuxt + Vercel Connect Starter" />
+</p>
+
 # Nuxt + Vercel Connect Starter
 
 [![CI](https://img.shields.io/github/actions/workflow/status/vercel-labs/nuxt-connect-starter/ci.yml?branch=main&color=black)](https://github.com/vercel-labs/nuxt-connect-starter/actions/workflows/ci.yml)
