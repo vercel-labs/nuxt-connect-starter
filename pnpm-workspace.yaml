@@ -1,0 +1,11 @@
+packages:
+  - '.'
+
+minimumReleaseAge: 2880
+
+minimumReleaseAgeExclude:
+  - '@nuxt/*'
+  - '@nuxtjs/*'
+  - 'nuxt'
+  - 'nuxt-*'
+  - '@vercel/*'

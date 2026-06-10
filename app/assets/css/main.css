@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --color-green-50: #e6fff5;
+  --color-green-100: #ccffeb;
+  --color-green-200: #99ffd6;
+  --color-green-300: #66ffc2;
+  --color-green-400: #33ffad;
+  --color-green-500: #00dc82;
+  --color-green-600: #00b06a;
+  --color-green-700: #008451;
+  --color-green-800: #005839;
+  --color-green-900: #002c20;
+  --color-green-950: #001610;
+}
+
+:root {
+  --ui-radius: 0.15rem;
+}
+
+.dark {
+  --ui-bg: #0a0a0a;
+  --ui-bg-muted: oklch(17.5% 0 0);
+  --ui-bg-elevated: oklch(20.5% 0 0);
+  --ui-bg-accented: oklch(26.9% 0 0);
+  --ui-border: oklch(26.9% 0 0);
+  --ui-border-muted: oklch(23% 0 0);
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(
+      ellipse 90% 60% at 50% -15%,
+      color-mix(in oklab, var(--color-green-500) 22%, transparent),
+      transparent 72%
+    );
+}

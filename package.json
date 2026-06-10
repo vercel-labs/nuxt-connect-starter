@@ -1,0 +1,29 @@
+{
+  "name": "nuxt-connect-starter",
+  "private": true,
+  "type": "module",
+  "author": {
+    "name": "HugoRCD",
+    "email": "hugo.richard@vercel.com",
+    "url": "https://github.com/HugoRCD"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.8.2",
+    "@vercel/connect": "^0.2.2",
+    "nuxt": "^4.4.8",
+    "vue": "^3.5.35",
+    "vue-router": "^5.1.0"
+  },
+  "devDependencies": {
+    "@iconify-json/simple-icons": "^1.2.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,79 @@
+export function useSite() {
+  const appConfig = useAppConfig()
+  const runtimeConfig = useRuntimeConfig()
+  const requestUrl = useRequestURL()
+
+  const site = appConfig.site
+  const origin = runtimeConfig.public.siteUrl || requestUrl.origin
+
+  return {
+    ...site,
+    origin,
+    url: (path = '/') => new URL(path, origin).href,
+  }
+}
+
+export function useSiteSeo(options?: {
+  title?: string
+  description?: string
+  path?: string
+}) {
+  const site = useSite()
+  const route = useRoute()
+
+  const title = options?.title ?? site.title
+  const description = options?.description ?? site.description
+  const path = options?.path ?? route.path
+  const canonical = site.url(path)
+
+  useSeoMeta({
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
+    ogType: 'website',
+    ogUrl: canonical,
+    ogSiteName: site.name,
+    twitterCard: 'summary_large_image',
+    twitterTitle: title,
+    twitterDescription: description,
+    twitterSite: site.twitter,
+  })
+
+  useHead({
+    link: [{ rel: 'canonical', href: canonical }],
+    meta: [
+      { name: 'author', content: 'Vercel Labs' },
+      {
+        name: 'keywords',
+        content: 'Nuxt, Vercel Connect, integrations, OAuth, GitHub, Linear, Nitro, starter template',
+      },
+    ],
+    script: [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'WebApplication',
+          name: site.name,
+          description: site.description,
+          url: site.origin,
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Any',
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+          isPartOf: {
+            '@type': 'SoftwareSourceCode',
+            codeRepository: site.repo,
+            programmingLanguage: 'TypeScript',
+          },
+        }),
+      },
+    ],
+  })
+
+  return { title, description, canonical }
+}
