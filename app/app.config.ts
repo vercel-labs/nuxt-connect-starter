@@ -6,6 +6,8 @@ export default defineAppConfig({
       'A minimal Nuxt 4 starter for Vercel Connect. Connect GitHub and Linear via OAuth, verify status, and prove each integration with a one-click test — no provider secrets in your env.',
     tagline: 'Nuxt × Vercel Connect',
     repo: 'https://github.com/vercel-labs/nuxt-connect-starter',
+    deployUrl:
+      'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fnuxt-connect-starter&env=NUXT_PUBLIC_SITE_URL&envDescription=Optional%20canonical%20URL%20for%20SEO&project-name=nuxt-connect-starter&repository-name=nuxt-connect-starter',
     twitter: '@vercel',
   },
   ui: {

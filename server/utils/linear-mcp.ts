@@ -60,9 +60,9 @@ async function linearMcpRequest(
   sessionId?: string,
 ) {
   const headers: Record<string, string> = {
-    Authorization: `Bearer ${token}`,
+    'Authorization': `Bearer ${token}`,
     'Content-Type': 'application/json',
-    Accept: 'application/json, text/event-stream',
+    'Accept': 'application/json, text/event-stream',
   }
 
   if (sessionId) {
@@ -191,14 +191,14 @@ function formatPlainIssueLine(line: string): string {
   const tagged = cleaned.match(/^(\[[^\]]+\])\s*(.+)$/)
   if (tagged?.[1] && tagged[2]) {
     const body = tagged[2]
-    const withId = body.match(/^([A-Z]+-\d+)\s*[:\—-]\s*(.+)$/)
+    const withId = body.match(/^([A-Z]+-\d+)\s*[:\u2014-]\s*(.+)$/)
     if (withId?.[1] && withId[2]) {
       return `${withId[1]} — ${withId[2]}`
     }
     return `${tagged[1]} ${body}`
   }
 
-  const withId = cleaned.match(/^([A-Z]+-\d+)\s*[:\—-]\s*(.+)$/)
+  const withId = cleaned.match(/^([A-Z]+-\d+)\s*[:\u2014-]\s*(.+)$/)
   if (withId?.[1] && withId[2]) {
     return `${withId[1]} — ${withId[2]}`
   }
@@ -321,7 +321,7 @@ export async function fetchLinearIssuesViaGraphql(token: string) {
       const res = await fetch('https://api.linear.app/graphql', {
         method: 'POST',
         headers: {
-          Authorization: authorization,
+          'Authorization': authorization,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({

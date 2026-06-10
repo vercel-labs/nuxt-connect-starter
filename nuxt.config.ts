@@ -1,13 +1,6 @@
 export default defineNuxtConfig({
-  compatibilityDate: 'latest',
-  devtools: { enabled: true },
   modules: ['@nuxt/ui'],
-  css: ['~/assets/css/main.css'],
-  runtimeConfig: {
-    public: {
-      siteUrl: '',
-    },
-  },
+  devtools: { enabled: true },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
@@ -30,4 +23,11 @@ export default defineNuxtConfig({
       ],
     },
   },
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      siteUrl: '',
+    },
+  },
+  compatibilityDate: 'latest',
 })

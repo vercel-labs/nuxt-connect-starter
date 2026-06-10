@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vercel Connect docs
+    url: https://vercel.com/docs/connect
+    about: Official Connect documentation and quickstart.
+  - name: Report a security issue
+    url: https://github.com/vercel-labs/nuxt-connect-starter/security/advisories/new
+    about: Do not file public issues for security vulnerabilities.

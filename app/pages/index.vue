@@ -76,6 +76,19 @@ const { connectors, error, refresh, isInitialLoad } = useConnectors()
 
       <footer class="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2">
         <UButton
+          label="Deploy"
+          variant="link"
+          color="neutral"
+          size="xs"
+          icon="i-simple-icons-vercel"
+          :to="site.deployUrl"
+          target="_blank"
+        />
+        <span
+          aria-hidden="true"
+          class="text-muted"
+        >·</span>
+        <UButton
           label="GitHub Repository"
           variant="link"
           color="neutral"

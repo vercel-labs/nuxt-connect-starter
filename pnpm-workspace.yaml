@@ -9,3 +9,7 @@ minimumReleaseAgeExclude:
   - 'nuxt'
   - 'nuxt-*'
   - '@vercel/*'
+  - '@nuxt/eslint-config'
+  - '@typescript-eslint/*'
+  - eslint
+  - eslint-plugin-unicorn

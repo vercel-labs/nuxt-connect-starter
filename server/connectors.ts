@@ -14,8 +14,8 @@ export const connectors: ConnectorDef[] = [
       run: async (token) => {
         const res = await fetch('https://api.github.com/user/repos?per_page=5', {
           headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json',
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
             'User-Agent': 'nuxt-connect-starter',
           },
         })

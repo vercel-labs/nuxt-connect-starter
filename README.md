@@ -1,20 +1,45 @@
 # Nuxt + Vercel Connect Starter
 
-A minimal **Integrations Hub** starter built with **Nuxt 4** and [Vercel Connect](https://vercel.com/docs/connect). Connect third-party tools via OAuth, see their status, and verify each integration with a one-click test — **without storing provider secrets** in your environment.
+[![CI](https://img.shields.io/github/actions/workflow/status/vercel-labs/nuxt-connect-starter/ci.yml?branch=main&color=black)](https://github.com/vercel-labs/nuxt-connect-starter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/vercel-labs/nuxt-connect-starter?color=black)](https://github.com/vercel-labs/nuxt-connect-starter/blob/main/LICENSE)
+[![Nuxt 4](https://img.shields.io/badge/Nuxt-4-black?logo=nuxt.js&logoColor=00DC82)](https://nuxt.com)
 
-Includes **GitHub** and **Linear** out of the box. Tokens are minted server-side at runtime via Connect; locally you only need the OIDC token from `vercel env pull`.
+Minimal **Integrations Hub** starter built with **Nuxt 4** and [Vercel Connect](https://vercel.com/docs/connect). Connect third-party tools via OAuth, see their status, and verify each integration with a one-click test. No provider secrets in your environment.
+
+Includes **GitHub** and **Linear** out of the box.
+
+## Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fnuxt-connect-starter&env=NUXT_PUBLIC_SITE_URL&envDescription=Optional%20canonical%20URL%20for%20SEO&project-name=nuxt-connect-starter&repository-name=nuxt-connect-starter)
+
+Deploy to Vercel, then attach your Connectors in the project settings or via the CLI (see [Setup](#setup) below).
+
+## Use this template
+
+```bash
+npx giget@latest gh:vercel-labs/nuxt-connect-starter my-connect-app
+cd my-connect-app
+pnpm install
+```
+
+Or clone directly:
+
+```bash
+git clone https://github.com/vercel-labs/nuxt-connect-starter.git
+cd nuxt-connect-starter
+pnpm install
+```
 
 ## Prerequisites
 
 - A [Vercel account](https://vercel.com)
 - The [Vercel CLI](https://vercel.com/docs/cli)
-- Node.js 18+
+- Node.js 22+
 - pnpm
 
 ## Setup
 
 ```bash
-pnpm install
 vercel link
 vercel env pull
 ```
@@ -22,22 +47,22 @@ vercel env pull
 Create and attach the two connectors:
 
 ```bash
-# Linear (Custom OAuth) — UID is mcp.linear.app/<name>
+# Linear (Custom OAuth). UID is mcp.linear.app/<name>
 vercel connect create mcp.linear.app --name linear
 vercel connect attach mcp.linear.app/linear
 
-# GitHub: create the managed connector from the Vercel dashboard, then attach it
+# GitHub: create the managed connector in the Vercel dashboard, then attach
 vercel connect attach github/nuxt-connect-starter
 ```
 
-Run `vercel connect list` to confirm connector UIDs, then **update the `connector` field** in [`server/connectors.ts`](server/connectors.ts) if yours differ:
+Run `vercel connect list` to confirm connector UIDs, then update the `connector` field in [`server/connectors.ts`](server/connectors.ts) if yours differ:
 
 ```ts
 connector: 'github/nuxt-connect-starter',  // GitHub
 connector: 'mcp.linear.app/linear',        // Linear
 ```
 
-Optional — set a canonical URL in production:
+Optional canonical URL in production:
 
 ```bash
 NUXT_PUBLIC_SITE_URL=https://your-app.vercel.app
@@ -51,177 +76,67 @@ pnpm dev
 
 Open the hub, click **Connect** on each card, then **Test** to verify the integration works.
 
+## What's inside
+
+| Area | Description |
+| --- | --- |
+| Integrations hub | Connect, status, test, and revoke for each connector |
+| Config registry | One entry in `server/connectors.ts` = one card in the UI |
+| Connect wrapper | `@vercel/connect` helpers in `server/utils/connect.ts` |
+| Demo user id | Anonymous cookie in `server/utils/user.ts` (swap for real auth) |
+
 ## Architecture
 
 ```
 app/
 ├── pages/index.vue
 ├── composables/          # useConnectors, useConnector, useSite
-├── components/           # ConnectorCard, BrandMark
-└── utils/connector.ts    # status labels, test result parsing
+├── components/           # ConnectorCard, BrandMark, HowItWorks, ...
+└── utils/connector.ts
 
 shared/
 ├── types/connector.ts
-└── utils/status.ts       # type guards for ConnectorStatus
+└── utils/status.ts
 
 server/
-├── connectors.ts         # registry — add integrations here
+├── connectors.ts         # registry
 ├── api/                  # connectors, connect, revoke, test
 └── utils/                # connect wrapper, user cookie, linear-mcp
 ```
 
-Site metadata lives in [`app/app.config.ts`](app/app.config.ts).
-
 ## Adding a connector
 
-The hub is config-driven: one entry in [`server/connectors.ts`](server/connectors.ts) = one card in the UI + one API target. No route or component changes needed.
+1. Create and attach the connector with `vercel connect create` / `vercel connect attach`
+2. Append one object to [`server/connectors.ts`](server/connectors.ts) with the correct `connector` UID and a `test.run()` function
 
-**1. Register the connector on Vercel**
-
-```bash
-# Custom OAuth provider (e.g. Linear)
-vercel connect create mcp.linear.app --name my-linear
-vercel connect attach mcp.linear.app/my-linear
-
-# Managed connector (e.g. GitHub) — create in the dashboard, then attach
-vercel connect attach github/my-app
-```
-
-**2. Add an entry to the registry**
-
-```ts
-// server/connectors.ts
-{
-  id: 'notion',                              // your internal id — used in API + UI
-  name: 'Notion',
-  description: 'Read pages from your workspace.',
-  connector: 'notion/my-app',                // UID from `vercel connect list`
-  icon: 'i-simple-icons-notion',
-  scopes: ['read_content'],
-  test: {
-    label: 'List recent pages',
-    run: async (token) => {
-      const res = await fetch('https://api.notion.com/v1/search', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Notion-Version': '2022-06-28',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ page_size: 5 }),
-      })
-      if (!res.ok) throw new Error(`Notion API error: ${res.status}`)
-      const data = await res.json()
-      return data.results.map((page: { id: string }) => page.id)
-    },
-  },
-},
-```
-
-That's it — `GET /api/connectors`, `POST /api/connect`, `POST /api/test`, and `POST /api/revoke` all iterate this array.
+The UI and API routes iterate the registry automatically.
 
 ## Using connections in a real app
 
-This starter deliberately has **no database**. Connections still **persist** — Vercel Connect stores the OAuth grant and refresh token on your behalf. Your app only needs a **stable user identifier** to request fresh short-lived tokens at any time.
-
-### How persistence works
+Connections **persist in Vercel Connect**. Your app only needs a stable user id to mint fresh tokens at runtime. You do not store OAuth refresh tokens in your database.
 
 ```
-User clicks Connect
-  → startAuthorization(connector, { subject: { type: 'user', id: userId } })
-  → user completes OAuth on the provider
-  → Connect stores the grant keyed by (connector, subject)
-
-Later, any server action
-  → getToken(connector, { subject: { type: 'user', id: userId }, scopes })
-  → Connect returns a fresh access token (refresh is automatic)
-  → call the provider API with that token
+User connects → Connect stores the grant keyed by (connector, subject.id)
+Later → getToken() returns a short-lived token (refresh is automatic)
 ```
 
-You never store provider access or refresh tokens in your DB. Connect handles expiry and refresh.
-
-### What this template does
-
-[`server/utils/user.ts`](server/utils/user.ts) assigns an anonymous `connect_user_id` cookie. That is enough to demo the flow, but in production you should replace it with **your authenticated user's id** (from Better Auth, Clerk, a session, etc.):
+Replace the anonymous cookie in [`server/utils/user.ts`](server/utils/user.ts) with your authenticated user id, then reuse the pattern from [`server/api/test.post.ts`](server/api/test.post.ts):
 
 ```ts
-// server/utils/user.ts — real app
-export function getConnectUserId(event: H3Event): string {
-  const session = await requireUserSession(event) // your auth layer
-  return session.user.id                        // stable, unique per user
-}
-```
-
-As long as the same `subject.id` is used for connect, status checks, and token minting, the Linear (or GitHub) connection survives page reloads, server restarts, and deploys.
-
-### Calling a provider after connect
-
-The test route is the pattern to reuse everywhere. [`server/api/test.post.ts`](server/api/test.post.ts) probes status, mints a token, then runs the connector's test function:
-
-```ts
-const userId = getConnectUserId(event)
-const connector = getConnector('linear')
-
-const status = await probeStatus(connector, userId)
-if (status.state !== 'connected') {
-  throw createError({ statusCode: 403, statusMessage: 'Linear not connected' })
-}
-
 const token = await mintUserToken(connector, userId, status.installationId)
-
-// Use the token for any provider action — not just the test button
-await createLinearIssue(token, { title: 'From my app', teamId: '…' })
+await createLinearIssue(token, body)
 ```
 
-Extract that into a server utility and call it from any API route, server action, or background job:
-
-```ts
-// server/utils/with-connector-token.ts
-export async function withConnectorToken<T>(
-  connectorId: string,
-  userId: string,
-  fn: (token: string) => Promise<T>,
-): Promise<T> {
-  const connector = getConnector(connectorId)
-  const status = await probeStatus(connector, userId)
-
-  if (status.state !== 'connected') {
-    throw createError({ statusCode: 403, statusMessage: `${connector.name} not connected` })
-  }
-
-  const token = await mintUserToken(connector, userId, status.installationId)
-  return fn(token)
-}
-```
-
-```ts
-// server/api/issues.post.ts — example real endpoint
-export default defineEventHandler(async (event) => {
-  const userId = getConnectUserId(event)
-  const body = await readBody(event)
-
-  return withConnectorToken('linear', userId, async (token) => {
-    return createLinearIssue(token, body)
-  })
-})
-```
-
-Handle `UserAuthorizationRequiredError` / `NoValidTokenError` the same way as [`server/utils/connect.ts`](server/utils/connect.ts) — redirect the user back to the Connect flow.
-
-### Optional: store metadata in your DB
-
-You do **not** need a table for tokens. You may still want one for product UX:
-
-| Store in your DB | Why |
-| --- | --- |
-| `user_id` → Connect `subject.id` | Already your auth user id — often nothing extra needed |
-| `installation_id` | When a connector supports multiple workspaces/orgs per user |
-| `connected_at`, `provider_label` | Show "Connected as hugo@acme.com" without probing every page load |
-
-Connection state itself lives in Connect. Your DB is for display and business logic, not for holding secrets.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local development and [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
 ## Links
 
 - [Vercel Connect docs](https://vercel.com/docs/connect)
-- [Quickstart](https://vercel.com/docs/connect/quickstart)
+- [Connect quickstart](https://vercel.com/docs/connect/quickstart)
 - [Nuxt UI](https://ui.nuxt.com)
+
+## License
+
+Published under the [MIT](https://github.com/vercel-labs/nuxt-connect-starter/blob/main/LICENSE) license.
+
+Made by [@HugoRCD](https://github.com/HugoRCD) and [contributors](https://github.com/vercel-labs/nuxt-connect-starter/graphs/contributors).

@@ -55,20 +55,20 @@ export function useSiteSeo(options?: {
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
-          name: site.name,
-          description: site.description,
-          url: site.origin,
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Any',
-          offers: {
+          'name': site.name,
+          'description': site.description,
+          'url': site.origin,
+          'applicationCategory': 'DeveloperApplication',
+          'operatingSystem': 'Any',
+          'offers': {
             '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
+            'price': '0',
+            'priceCurrency': 'USD',
           },
-          isPartOf: {
+          'isPartOf': {
             '@type': 'SoftwareSourceCode',
-            codeRepository: site.repo,
-            programmingLanguage: 'TypeScript',
+            'codeRepository': site.repo,
+            'programmingLanguage': 'TypeScript',
           },
         }),
       },
