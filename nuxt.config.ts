@@ -12,7 +12,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'A minimal Nuxt 4 + Vercel Connect starter. Connect GitHub and Linear via OAuth, verify status, and prove each integration with a one-click test.',
+            'A minimal Nuxt + Vercel Connect starter. Connect GitHub and Linear via OAuth, verify status, and prove each integration with a one-click test.',
         },
         { name: 'theme-color', content: '#00dc82' },
         { name: 'color-scheme', content: 'light dark' },

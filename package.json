@@ -2,7 +2,7 @@
   "name": "nuxt-connect-starter",
   "private": true,
   "type": "module",
-  "description": "Minimal Nuxt 4 starter for Vercel Connect. OAuth integrations hub with GitHub and Linear.",
+  "description": "Minimal Nuxt starter for Vercel Connect. OAuth integrations hub with GitHub and Linear.",
   "packageManager": "pnpm@10.23.0",
   "repository": {
     "type": "git",

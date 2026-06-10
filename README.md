@@ -2,9 +2,9 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/vercel-labs/nuxt-connect-starter/ci.yml?branch=main&color=black)](https://github.com/vercel-labs/nuxt-connect-starter/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/vercel-labs/nuxt-connect-starter?color=black)](https://github.com/vercel-labs/nuxt-connect-starter/blob/main/LICENSE)
-[![Nuxt 4](https://img.shields.io/badge/Nuxt-4-black?logo=nuxt.js&logoColor=00DC82)](https://nuxt.com)
+[![Nuxt](https://img.shields.io/badge/Nuxt-black?logo=nuxt.js&logoColor=00DC82)](https://nuxt.com)
 
-Minimal **Integrations Hub** starter built with **Nuxt 4** and [Vercel Connect](https://vercel.com/docs/connect). Connect third-party tools via OAuth, see their status, and verify each integration with a one-click test. No provider secrets in your environment.
+Minimal **Integrations Hub** starter built with **Nuxt** and [Vercel Connect](https://vercel.com/docs/connect). Connect third-party tools via OAuth, see their status, and verify each integration with a one-click test. No provider secrets in your environment.
 
 Includes **GitHub** and **Linear** out of the box.
 
