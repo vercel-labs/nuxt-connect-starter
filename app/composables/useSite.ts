@@ -4,7 +4,8 @@ export function useSite() {
   const requestUrl = useRequestURL()
 
   const site = appConfig.site
-  const origin = runtimeConfig.public.siteUrl || requestUrl.origin
+  const configuredOrigin = runtimeConfig.public.siteUrl || site.siteUrl
+  const origin = (configuredOrigin || requestUrl.origin).replace(/\/$/, '')
 
   return {
     ...site,
@@ -36,6 +37,7 @@ export function useSiteSeo(options?: {
     ogUrl: canonical,
     ogSiteName: site.name,
     ogImage,
+    ogImageType: 'image/png',
     twitterCard: 'summary_large_image',
     twitterTitle: title,
     twitterDescription: description,

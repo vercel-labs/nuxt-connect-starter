@@ -9,6 +9,7 @@ export default defineAppConfig({
     deployUrl:
       'https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel-labs%2Fnuxt-connect-starter&env=NUXT_PUBLIC_SITE_URL&envDescription=Optional%20canonical%20URL%20for%20SEO&project-name=nuxt-connect-starter&repository-name=nuxt-connect-starter',
     ogImage: '/og.png',
+    siteUrl: 'https://nuxt-connect-starter.labs.vercel.dev',
     twitter: '@vercel',
   },
   ui: {
