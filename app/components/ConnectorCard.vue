@@ -91,7 +91,7 @@ const {
           <UButton
             color="neutral"
             variant="ghost"
-            @click="showRevokeModal = true"
+            @click="() => { showRevokeModal = true }"
           >
             Revoke
           </UButton>
@@ -219,7 +219,7 @@ const {
         <UButton
           color="neutral"
           variant="ghost"
-          @click="showRevokeModal = false"
+          @click="() => { showRevokeModal = false }"
         >
           Cancel
         </UButton>

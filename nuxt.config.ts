@@ -1,15 +1,6 @@
 export default defineNuxtConfig({
   modules: ['@nuxt/ui'],
   devtools: { enabled: true },
-  routeRules: {
-    '/': { prerender: true },
-  },
-  nitro: {
-    prerender: {
-      routes: ['/'],
-      crawlLinks: false,
-    },
-  },
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
@@ -38,5 +29,14 @@ export default defineNuxtConfig({
       siteUrl: '',
     },
   },
+  routeRules: {
+    '/': { prerender: true },
+  },
   compatibilityDate: 'latest',
+  nitro: {
+    prerender: {
+      routes: ['/'],
+      crawlLinks: false,
+    },
+  },
 })
